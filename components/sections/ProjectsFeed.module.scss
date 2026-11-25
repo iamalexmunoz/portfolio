@@ -1,0 +1,29 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/typography' as *;
+
+.projects {
+  position: relative;
+}
+
+.sentinel {
+  @include container;
+  @include text-small;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  color: $color-muted;
+}
+
+.retry {
+  text-decoration: underline;
+  text-transform: inherit;
+}
+
+.empty {
+  @include container;
+  @include text-small;
+  padding-block: $space-l;
+  color: $color-muted;
+}

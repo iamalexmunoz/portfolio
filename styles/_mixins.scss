@@ -1,0 +1,53 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+/// Media query mobile-first: @include mq('md') { ... }
+@mixin mq($breakpoint) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error 'Breakpoint desconocido: #{$breakpoint}';
+  }
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  padding-inline: $gutter;
+}
+
+/// Sección a pantalla completa (usa svh para móviles).
+@mixin fullscreen {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@mixin grid($columns: 12) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  column-gap: $gutter;
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

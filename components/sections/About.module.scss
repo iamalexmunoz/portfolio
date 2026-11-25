@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/typography' as *;
+
+.about {
+  @include fullscreen;
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-l;
+  padding-block: calc($header-height + $space-m) $space-m;
+  background: $color-inverse-bg;
+  color: $color-inverse-fg;
+}
+
+.heading {
+  @include text-xl;
+}
+
+.grid {
+  display: grid;
+  gap: $space-m;
+  flex: 1;
+
+  @include mq('lg') {
+    @include grid(12);
+    align-items: start;
+  }
+}
+
+.portrait {
+  @include mq('lg') {
+    grid-column: 1 / span 4;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.body {
+  @include text-l;
+  display: grid;
+  gap: 1em;
+  max-width: 40ch;
+
+  @include mq('lg') {
+    grid-column: 6 / -1;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: $space-s;
+  padding-top: $space-s;
+  border-top: 1px solid rgba(244, 243, 239, 0.2);
+}
+
+.email {
+  @include text-l;
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.links {
+  @include text-small;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-s;
+
+  a {
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}

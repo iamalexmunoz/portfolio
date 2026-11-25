@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/typography' as *;
+
+.hero {
+  @include fullscreen;
+  @include container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: $header-height $space-m;
+  overflow: hidden;
+
+  &[data-has-media] {
+    color: #fff;
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 60%);
+  }
+}
+
+.content {
+  display: grid;
+  gap: $space-m;
+
+  @include mq('lg') {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.heading {
+  @include text-display;
+}
+
+.intro {
+  @include text-body;
+  max-width: 32ch;
+}
+
+.scroll {
+  @include text-small;
+  position: absolute;
+  right: $gutter;
+  top: calc($header-height + $space-s);
+}

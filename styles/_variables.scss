@@ -1,0 +1,39 @@
+// Colores
+$color-bg: #f4f3ef;
+$color-fg: #111111;
+$color-muted: #77756f;
+$color-line: rgba(17, 17, 17, 0.15);
+$color-inverse-bg: #111111;
+$color-inverse-fg: #f4f3ef;
+
+// Tipografía
+$font-sans:
+  var(--font-geist-sans),
+  system-ui,
+  -apple-system,
+  'Helvetica Neue',
+  Arial,
+  sans-serif;
+$font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+// Espaciado fluido
+$gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+$space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+$space-s: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+$space-m: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+$space-l: clamp(3rem, 2rem + 4vw, 6rem);
+$space-xl: clamp(5rem, 3rem + 8vw, 10rem);
+
+$header-height: clamp(3.5rem, 3rem + 2vw, 4.5rem);
+
+// Breakpoints (mobile-first)
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1440px,
+);
+
+// Movimiento
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$duration: 0.4s;
