@@ -6,24 +6,16 @@
   position: relative;
 }
 
-.sentinel {
+.status {
   @include container;
-  @include text-small;
+  @include text-muted;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 40vh;
-  color: $color-muted;
+  min-height: 30vh;
+  padding-block: $space-s;
 }
 
 .retry {
+  @include link-hover;
   text-decoration: underline;
-  text-transform: inherit;
-}
-
-.empty {
-  @include container;
-  @include text-small;
-  padding-block: $space-l;
-  color: $color-muted;
 }

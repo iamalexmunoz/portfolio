@@ -1,6 +1,64 @@
 @use 'variables' as *;
 @use 'typography' as *;
 
+// Ronzino (Collletttivo), en public/fonts/. El diseño usa solo Medium;
+// Medium Oblique y Bold cubren <em> y <strong> del texto enriquecido.
+@font-face {
+  font-family: 'Ronzino';
+  src: url('/fonts/Ronzino-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ronzino';
+  src: url('/fonts/Ronzino-MediumOblique.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ronzino';
+  src: url('/fonts/Ronzino-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Temas: claro por defecto (el del diseño) y oscuro invertido.
+// El tema lo fija lib/theme.ts en <html data-theme> antes del primer pintado.
+:root,
+:root[data-theme='light'] {
+  --color-bg: #ffffff;
+  --color-fg: #000000;
+  --color-muted: rgba(0, 0, 0, 0.4);
+  --color-placeholder: #f2f2f2;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-muted: rgba(255, 255, 255, 0.45);
+  --color-placeholder: #141414;
+  color-scheme: dark;
+}
+
+// Cambio de tema suave: ThemeToggle pone esta clase en <html> solo mientras dura el cambio,
+// para no interferir con el resto de transiciones de la web.
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.6s $ease-out,
+    color 0.6s $ease-out,
+    border-color 0.6s $ease-out,
+    fill 0.6s $ease-out !important;
+}
+
 // Reset mínimo
 *,
 *::before,
@@ -18,12 +76,18 @@ html {
   text-size-adjust: 100%;
 }
 
+// Red de seguridad: nada puede ensanchar la página en horizontal (en móvil haría que el
+// navegador alejara el zoom y dejara un hueco a la derecha). `clip` no rompe position: sticky.
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   min-height: 100vh;
   background: $color-bg;
   color: $color-fg;
-  font-family: $font-sans;
-  @include text-body;
+  @include text-base;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -48,6 +112,7 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  text-align: inherit;
 }
 
 a {
@@ -75,8 +140,8 @@ h4 {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,84 @@
+@use '../../styles/variables' as *;
+
+// Capa sobre el vídeo: superficie clicable + barra de controles abajo
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+// Blanco + difference: se lee sobre cualquier fotograma
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: $space-xs;
+  color: #fff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.2s steps(3);
+  font-variant-numeric: tabular-nums;
+
+  // Visibles en pausa, al pasar el ratón o con foco de teclado
+  .root[data-paused] &,
+  .root:hover &,
+  .root:focus-within & {
+    opacity: 1;
+  }
+
+  // Táctil: siempre visibles (no hay hover)
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+.button {
+  display: inline-flex;
+  padding: 0.25rem;
+  margin: -0.25rem;
+
+  &:focus-visible {
+    outline: 1px solid currentColor;
+  }
+}
+
+.time {
+  white-space: nowrap;
+}
+
+// Barra de progreso por bloques
+.progress {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  height: 0.875rem; // zona de clic más alta que los bloques
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.segment {
+  flex: 1;
+  height: 6px;
+  background: currentColor;
+  opacity: 0.3;
+
+  &[data-filled] {
+    opacity: 1;
+  }
+}

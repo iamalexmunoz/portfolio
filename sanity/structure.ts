@@ -1,30 +1,34 @@
 import type { StructureResolver } from 'sanity/structure'
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 import { HomeIcon } from '@sanity/icons/Home'
 import { UserIcon } from '@sanity/icons/User'
 import { CogIcon } from '@sanity/icons/Cog'
+import { ProjectsIcon } from '@sanity/icons/Projects'
 
-export const structure: StructureResolver = (S) =>
+/** Menú de l'Studio (en català). */
+export const structure: StructureResolver = (S, context) =>
   S.list()
-    .title('Contenido')
+    .title('Contingut')
     .items([
       S.listItem()
-        .title('Homepage')
+        .title('Inici')
         .icon(HomeIcon)
-        .child(S.document().schemaType('home').documentId('home')),
-      S.documentTypeListItem('project')
-        .title('Projects')
-        .child(
-          S.documentTypeList('project')
-            .title('Projects')
-            .defaultOrdering([{ field: 'sortOrder', direction: 'asc' }]),
-        ),
+        .child(S.document().schemaType('home').documentId('home').title('Inici')),
+      // Llista amb arrossegar i deixar anar: l'ordre d'aquí és l'ordre de la web
+      orderableDocumentListDeskItem({
+        type: 'project',
+        title: 'Projectes',
+        icon: ProjectsIcon,
+        S,
+        context,
+      }),
       S.listItem()
-        .title('About')
+        .title('Sobre mi')
         .icon(UserIcon)
-        .child(S.document().schemaType('about').documentId('about')),
+        .child(S.document().schemaType('about').documentId('about').title('Sobre mi')),
       S.divider(),
       S.listItem()
-        .title('Settings')
+        .title('Configuració')
         .icon(CogIcon)
-        .child(S.document().schemaType('settings').documentId('settings')),
+        .child(S.document().schemaType('settings').documentId('settings').title('Configuració')),
     ])

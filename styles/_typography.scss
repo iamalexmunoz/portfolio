@@ -1,34 +1,26 @@
 @use 'variables' as *;
 
-@mixin text-display {
-  font-size: clamp(3rem, 1rem + 9vw, 11rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+/// Un único estilo de texto en todo el sitio: Ronzino Medium 15/20.
+@mixin text-base {
+  font-family: $font-sans;
+  font-size: 0.9375rem; // 15px
+  line-height: 1.25rem; // 20px
   font-weight: 500;
+  font-feature-settings:
+    'ss05' 1,
+    'ss06' 1;
 }
 
-@mixin text-xl {
-  font-size: clamp(2rem, 1.2rem + 3.4vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  font-weight: 500;
+@mixin text-muted {
+  color: $color-muted;
 }
 
-@mixin text-l {
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
+@mixin link-hover {
+  transition: opacity $duration $ease-out;
 
-@mixin text-body {
-  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  line-height: 1.45;
-}
-
-@mixin text-small {
-  font-family: $font-mono;
-  font-size: clamp(0.6875rem, 0.66rem + 0.12vw, 0.8125rem);
-  line-height: 1.3;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.4;
+    }
+  }
 }

@@ -13,7 +13,7 @@
 
 @mixin container {
   width: 100%;
-  padding-inline: $gutter;
+  padding-inline: $margin;
 }
 
 /// Sección a pantalla completa (usa svh para móviles).
@@ -22,10 +22,15 @@
   min-height: 100svh;
 }
 
-@mixin grid($columns: 12) {
+/// Retícula del diseño: 6 columnas desde tablet; 2 en móvil.
+@mixin grid {
   display: grid;
-  grid-template-columns: repeat($columns, minmax(0, 1fr));
-  column-gap: $gutter;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: $gap;
+
+  @include mq('md') {
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+  }
 }
 
 @mixin hover {
@@ -33,12 +38,6 @@
     &:hover {
       @content;
     }
-  }
-}
-
-@mixin reduced-motion {
-  @media (prefers-reduced-motion: reduce) {
-    @content;
   }
 }
 

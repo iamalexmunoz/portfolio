@@ -8,29 +8,48 @@ const imageFields = /* groq */ `
   crop
 `
 
+/**
+ * Campo traducible ({ en, ca }) en el idioma $lang; si falta, en inglés.
+ * `t("bio")` → `coalesce(bio[$lang], bio.en)`
+ */
+const t = (field: string) => /* groq */ `coalesce(${field}[$lang], ${field}.en)`
+
+/** Crédito "etiqueta: nombre" con los dos textos traducidos. */
+const creditFields = /* groq */ `
+  "label": ${t('label')},
+  "name": ${t('name')},
+  url
+`
+
 export const HOME_QUERY = defineQuery(/* groq */ `
   *[_type == "home" && _id == "home"][0]{
-    heading,
-    intro,
-    media { ${imageFields} }
+    "tagline": ${t('tagline')},
+    "worksLabel": ${t('worksLabel')},
+    "updatedAt": *[_type == "project"] | order(_updatedAt desc)[0]._updatedAt
   }
 `)
 
 export const ABOUT_QUERY = defineQuery(/* groq */ `
   *[_type == "about" && _id == "about"][0]{
-    heading,
-    body,
+    "label": ${t('label')},
+    "bio": ${t('bio')},
+    "services": services[]{ "text": ${t('@')} }.text,
+    "clientsLabel": ${t('clientsLabel')},
+    clients[]{ _key, name, url },
     portrait { ${imageFields} },
-    email,
-    links[]{ _key, label, url }
+    portraitCredit { ${creditFields} },
+    "footerNote": ${t('footerNote')},
+    siteCredit { ${creditFields} }
   }
 `)
 
 export const SETTINGS_QUERY = defineQuery(/* groq */ `
   *[_type == "settings" && _id == "settings"][0]{
     title,
-    description,
-    ogImage { ${imageFields} }
+    "description": ${t('description')},
+    ogImage { ${imageFields} },
+    phone,
+    email
   }
 `)
 
@@ -47,16 +66,22 @@ export function projectsQuery(start: number, end: number) {
   const e = Math.max(s, Math.floor(end))
   return /* groq */ `
     *[_type == "project" && defined(slug.current)]
-    | order(sortOrder asc, _createdAt desc) [${s}...${e}]{
+    | order(orderRank asc, _createdAt asc) [${s}...${e}]{
       _id,
       title,
       "slug": slug.current,
-      client,
-      year,
-      disciplines,
-      description,
-      cover { ${imageFields} },
-      gallery[]{ _key, ${imageFields} }
+      "description": ${t('description')},
+      credits[]{ _key, ${creditFields} },
+      link,
+      "backgroundType": coalesce(backgroundType, "image"),
+      "backgroundColor": backgroundColor.hex,
+      background { ${imageFields} },
+      "backgroundVideo": backgroundVideo.asset->{ url, mimeType },
+      backgroundPoster { ${imageFields} },
+      "screenType": coalesce(screenType, "image"),
+      screen { ${imageFields} },
+      "screenVideo": screenVideo.asset->{ url, mimeType },
+      screenPoster { ${imageFields} }
     }
   `
 }

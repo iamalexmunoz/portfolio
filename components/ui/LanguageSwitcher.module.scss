@@ -1,0 +1,36 @@
+@use '../../styles/variables' as *;
+@use '../../styles/typography' as *;
+
+.switcher {
+  display: flex;
+}
+
+.item {
+  display: inline-flex;
+  gap: 0.25em;
+  margin-left: 0.25em;
+
+  &:first-child {
+    margin-left: 0;
+  }
+
+  > span {
+    @include text-muted;
+  }
+}
+
+// El idioma activo en el color del texto; el otro, atenuado
+.link {
+  @include text-muted;
+  transition: color $duration $ease-out;
+
+  &[aria-current='true'] {
+    color: $color-fg;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-fg;
+    }
+  }
+}

@@ -1,6 +1,3 @@
-/** Evento global para pedir al feed que cargue todos los proyectos y baje al About. */
-export const GOTO_ABOUT_EVENT = 'feed:goto-about'
-
 export const SECTION_IDS = {
   home: 'home',
   projects: 'projects',

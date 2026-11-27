@@ -15,38 +15,51 @@ export type SanityImage = {
   crop?: { top: number; bottom: number; left: number; right: number }
 }
 
-export type GalleryImage = SanityImage & { _key: string }
+export type Credit = { _key?: string; label: string; name: string; url?: string }
 
 export type Home = {
-  heading?: string
-  intro?: string
-  media?: SanityImage
+  tagline?: string
+  worksLabel?: string
+  updatedAt?: string
 } | null
 
 export type Project = {
   _id: string
   title: string
   slug: string
-  client?: string
-  year?: number
-  disciplines?: string[]
   description?: PortableTextBlock[]
-  cover?: SanityImage
-  gallery?: GalleryImage[]
+  credits?: Credit[]
+  link?: string
+  backgroundType: 'color' | 'image' | 'video'
+  /** Hex, p. ej. "#e8e4dc" */
+  backgroundColor?: string
+  background?: SanityImage
+  backgroundVideo?: { url: string; mimeType?: string }
+  backgroundPoster?: SanityImage
+  screenType: 'image' | 'video'
+  screen?: SanityImage
+  screenVideo?: { url: string; mimeType?: string }
+  screenPoster?: SanityImage
 }
 
 export type About = {
-  heading?: string
-  body?: PortableTextBlock[]
+  label?: string
+  bio?: PortableTextBlock[]
+  services?: string[]
+  clientsLabel?: string
+  clients?: { _key: string; name: string; url?: string }[]
   portrait?: SanityImage
-  email?: string
-  links?: { _key: string; label: string; url: string }[]
+  portraitCredit?: Credit
+  footerNote?: string
+  siteCredit?: Credit
 } | null
 
 export type Settings = {
   title?: string
   description?: string
   ogImage?: SanityImage
+  phone?: string
+  email?: string
 } | null
 
 export type ProjectsPage = {

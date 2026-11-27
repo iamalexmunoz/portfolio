@@ -1,30 +1,25 @@
-// Colores
-$color-bg: #f4f3ef;
-$color-fg: #111111;
-$color-muted: #77756f;
-$color-line: rgba(17, 17, 17, 0.15);
-$color-inverse-bg: #111111;
-$color-inverse-fg: #f4f3ef;
+// Colores: variables CSS para el modo claro/oscuro (valores en globals.scss)
+$color-bg: var(--color-bg);
+$color-fg: var(--color-fg);
+$color-muted: var(--color-muted);
+$color-placeholder: var(--color-placeholder);
 
-// Tipografía
-$font-sans:
-  var(--font-geist-sans),
-  system-ui,
-  -apple-system,
-  'Helvetica Neue',
-  Arial,
-  sans-serif;
-$font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+// Tipografía (Ronzino Medium; @font-face en globals.scss)
+$font-sans: 'Ronzino', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-// Espaciado fluido
-$gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
-$space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
-$space-s: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
-$space-m: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
-$space-l: clamp(3rem, 2rem + 4vw, 6rem);
-$space-xl: clamp(5rem, 3rem + 8vw, 10rem);
+// Retícula: 6 columnas, margen y separación de 15px (diseño a 1920px)
+$columns: 6;
+$margin: 0.9375rem; // 15px
+$gap: 0.9375rem; // 15px
 
-$header-height: clamp(3.5rem, 3rem + 2vw, 4.5rem);
+// Espaciado vertical
+$space-xs: 0.625rem; // 10px
+$space-s: 1.25rem; // 20px
+$space-l: 7.5rem; // 120px
+
+/// Aire arriba y abajo de cada sección a pantalla completa.
+/// A 1080px de alto deja la imagen del proyecto en ~940px y 120px entre proyectos, como en el diseño.
+$section-padding: clamp(1.25rem, 5.5vh, 3.75rem);
 
 // Breakpoints (mobile-first)
 $breakpoints: (
@@ -36,4 +31,4 @@ $breakpoints: (
 
 // Movimiento
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-$duration: 0.4s;
+$duration: 0.3s;

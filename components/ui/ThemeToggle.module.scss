@@ -1,0 +1,14 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.toggle {
+  display: inline-flex;
+  padding: 0.3125rem;
+  margin: -0.3125rem;
+  // Giro a saltos, como el resto de animaciones pixeladas
+  transition: transform 0.4s steps(4);
+
+  @include hover {
+    transform: rotate(90deg);
+  }
+}

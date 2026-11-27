@@ -1,86 +1,134 @@
 'use client'
 
-import { useRef } from 'react'
-import { gsap, useGSAP } from '@/lib/gsap'
+import { useI18n } from '@/components/layout/I18nProvider'
 import { RichText } from '@/components/ui/RichText'
-import { SanityImage } from '@/components/ui/SanityImage'
+import { PixelMedia } from '@/components/ui/PixelMedia'
+import { VideoControls } from '@/components/ui/VideoControls'
 import type { Project } from '@/sanity/lib/types'
 import styles from './ProjectItem.module.scss'
+
+/** "https://www.example.org/" → "example.org" */
+function displayUrl(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+}
 
 type Props = {
   project: Project
   index: number
+  /** Copia para el bucle infinito: sin id y con imágenes prioritarias. */
+  clone?: boolean
 }
 
-export function ProjectItem({ project, index }: Props) {
-  const ref = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray<HTMLElement>('[data-reveal]', ref.current).forEach((el) => {
-          gsap.from(el, {
-            y: 60,
-            autoAlpha: 0,
-            duration: 1.1,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          })
-        })
-      })
-      return () => mm.revert()
-    },
-    { scope: ref },
-  )
-
+export function ProjectItem({ project, index, clone = false }: Props) {
+  const { t } = useI18n()
   const number = String(index + 1).padStart(2, '0')
-  const meta = [project.client, project.year].filter(Boolean).join(' — ')
+  const titleId = clone ? undefined : `${project.slug}-title`
 
   return (
     <article
-      ref={ref}
-      id={project.slug}
+      id={clone ? undefined : project.slug}
       className={styles.project}
-      aria-labelledby={`${project.slug}-title`}
+      aria-labelledby={titleId}
     >
-      <header className={styles.header} data-reveal>
-        <span className={styles.index}>{number}</span>
-        <h2 id={`${project.slug}-title`} className={styles.title}>
-          {project.title}
-        </h2>
-        {meta && <p className={styles.meta}>{meta}</p>}
-        {project.disciplines?.length ? (
-          <ul className={styles.disciplines}>
-            {project.disciplines.map((d) => (
-              <li key={d}>{d}</li>
+      <div className={styles.info}>
+        <div className={styles.row}>
+          <p>{number}</p>
+          <h3 id={titleId}>{project.title}</h3>
+        </div>
+
+        <RichText value={project.description} className={styles.description} />
+
+        {project.credits?.length ? (
+          <dl className={styles.credits}>
+            {project.credits.map((credit) => (
+              <div key={credit._key ?? credit.label} className={styles.row}>
+                <dt>{credit.label}</dt>
+                <dd>
+                  {credit.url ? (
+                    <a
+                      href={credit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.link}
+                    >
+                      {credit.name}
+                    </a>
+                  ) : (
+                    credit.name
+                  )}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         ) : null}
-      </header>
 
-      {project.cover?.asset && (
-        <div className={styles.cover} data-reveal>
-          <SanityImage image={project.cover} width={2400} sizes="100vw" />
-        </div>
-      )}
+        {project.link && (
+          <div className={styles.row}>
+            <p>{t.link}</p>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.link}
+            >
+              {displayUrl(project.link)}
+            </a>
+          </div>
+        )}
+      </div>
 
-      {project.description?.length ? (
-        <div className={styles.description} data-reveal>
-          <RichText value={project.description} />
-        </div>
-      ) : null}
-
-      {project.gallery?.length ? (
-        <div className={styles.gallery}>
-          {project.gallery.map((image) => (
-            <figure key={image._key} className={styles.figure} data-reveal>
-              <SanityImage image={image} width={1400} sizes="(min-width: 768px) 50vw, 100vw" />
-              {image.caption && <figcaption>{image.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      ) : null}
+      <div
+        className={styles.media}
+        data-pixel-trigger
+        // Fondo de color: se pinta en el propio bloque
+        style={
+          project.backgroundType === 'color' && project.backgroundColor
+            ? { backgroundColor: project.backgroundColor }
+            : undefined
+        }
+      >
+        {/* Imagen o vídeo de fondo; se despixelan al hacer scroll (el pantallazo, un poco después) */}
+        {project.backgroundType === 'video' && project.backgroundVideo?.url ? (
+          <PixelMedia
+            video={project.backgroundVideo}
+            poster={project.backgroundPoster}
+            priority={index === 0}
+            pixelate={!clone}
+          />
+        ) : project.backgroundType === 'image' ? (
+          <PixelMedia
+            image={project.background}
+            width={2400}
+            sizes="(min-width: 768px) 66vw, 100vw"
+            priority={index === 0}
+            pixelate={!clone}
+          />
+        ) : null}
+        {/* Pantallazo: imagen o vídeo con controles propios */}
+        {project.screenType === 'video' && project.screenVideo?.url ? (
+          <div className={styles.screen}>
+            <PixelMedia
+              video={project.screenVideo}
+              poster={project.screenPoster}
+              priority={index === 0}
+              pixelate={!clone}
+              lag={10}
+              overlay={clone ? undefined : <VideoControls label={project.title} />}
+            />
+          </div>
+        ) : project.screenType === 'image' && project.screen?.asset ? (
+          <div className={styles.screen}>
+            <PixelMedia
+              image={project.screen}
+              width={1920}
+              sizes="(min-width: 768px) 50vw, 80vw"
+              priority={index === 0}
+              pixelate={!clone}
+              lag={10}
+            />
+          </div>
+        ) : null}
+      </div>
     </article>
   )
 }

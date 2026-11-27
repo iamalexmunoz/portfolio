@@ -3,81 +3,106 @@
 @use '../../styles/typography' as *;
 
 .about {
-  @include fullscreen;
   @include container;
+  @include fullscreen;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: $space-l;
-  padding-block: calc($header-height + $space-m) $space-m;
-  background: $color-inverse-bg;
-  color: $color-inverse-fg;
+  // Pantalla completa como mínimo; si la lista de clientes no cabe (pantallas bajas o móvil), crece.
+  padding-top: $section-padding;
+  padding-bottom: $margin;
 }
 
-.heading {
-  @include text-xl;
+.content {
+  @include grid;
+  row-gap: $space-s;
+  align-items: start;
 }
 
-.grid {
+// Columnas 1–2: nombre, bio y listas
+.info {
+  grid-column: 1 / -1;
+  grid-row: 2;
   display: grid;
-  gap: $space-m;
-  flex: 1;
+  gap: $space-s;
 
-  @include mq('lg') {
-    @include grid(12);
-    align-items: start;
+  @include mq('md') {
+    grid-column: 1 / span 2;
+    grid-row: 1;
   }
 }
 
+.bio {
+  display: grid;
+  gap: $space-s;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: $gap;
+}
+
+.link {
+  @include link-hover;
+}
+
+// Columna 3: etiqueta "About"
+.label {
+  grid-column: 1 / -1;
+  grid-row: 1;
+
+  @include mq('md') {
+    grid-column: 3;
+  }
+}
+
+// Columna 6: retrato 3:4 + pie
 .portrait {
-  @include mq('lg') {
-    grid-column: 1 / span 4;
-  }
+  grid-column: 2;
+  grid-row: 3;
+  display: grid;
+  gap: $space-xs;
 
-  img {
-    width: 100%;
-    height: auto;
+  @include mq('md') {
+    grid-column: 6;
+    grid-row: 1;
   }
 }
 
-.body {
-  @include text-l;
-  display: grid;
-  gap: 1em;
-  max-width: 40ch;
-
-  @include mq('lg') {
-    grid-column: 6 / -1;
-  }
+.portraitImage {
+  position: relative;
+  aspect-ratio: 1200 / 1600;
+  overflow: hidden;
+  background: $color-placeholder;
 }
 
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: $space-s;
-  padding-top: $space-s;
-  border-top: 1px solid rgba(244, 243, 239, 0.2);
+  @include grid;
+  row-gap: $space-xs;
 }
 
-.email {
-  @include text-l;
+.copyright {
+  grid-column: 1 / -1;
 
-  @include hover {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  @include mq('md') {
+    grid-column: 1 / span 2;
   }
 }
 
-.links {
-  @include text-small;
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-s;
+.note {
+  grid-column: 1 / -1;
 
-  a {
-    @include hover {
-      text-decoration: underline;
-    }
+  @include mq('md') {
+    grid-column: 3 / span 3;
+  }
+}
+
+.siteCredit {
+  grid-column: 1 / -1;
+
+  @include mq('md') {
+    grid-column: 6;
   }
 }

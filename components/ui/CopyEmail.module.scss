@@ -1,0 +1,55 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/typography' as *;
+
+.email {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.address {
+  // En columnas estrechas (móvil) el email se parte (tras la @, ver <wbr>) en vez de salirse;
+  // break-word solo corta a mitad de palabra si ni así cabe.
+  overflow-wrap: break-word;
+  transition: color $duration $ease-out;
+}
+
+// Móvil / táctil: el aviso va debajo del email y solo aparece al copiar
+.hint {
+  @include text-muted;
+  display: none;
+  pointer-events: none;
+
+  &[data-visible] {
+    display: block;
+  }
+}
+
+// Con ratón: como en el diseño, sale a la derecha del email al pasar por encima
+// (puede desbordar la columna, pero en escritorio hay sitio a la derecha)
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + #{$gap});
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity $duration $ease-out;
+
+    &[data-visible] {
+      opacity: 1;
+    }
+  }
+
+  .email:hover {
+    .address {
+      color: $color-muted;
+    }
+
+    .hint {
+      opacity: 1;
+    }
+  }
+}

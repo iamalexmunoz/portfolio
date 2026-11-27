@@ -1,6 +1,14 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
 import { ReactLenis, useLenis, type LenisRef } from 'lenis/react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 
@@ -12,6 +20,11 @@ function subscribeReducedMotion(callback: () => void) {
   return () => mq.removeEventListener('change', callback)
 }
 
+/** Permite a la página activar el bucle infinito de Lenis cuando el contenido ya está completo. */
+const InfiniteLoopContext = createContext<(enabled: boolean) => void>(() => {})
+
+export const useSetInfiniteLoop = () => useContext(InfiniteLoopContext)
+
 /** Mantiene ScrollTrigger sincronizado con el scroll de Lenis. */
 function ScrollTriggerSync() {
   useLenis(ScrollTrigger.update)
@@ -20,6 +33,7 @@ function ScrollTriggerSync() {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<LenisRef>(null)
+  const [infinite, setInfinite] = useState(false)
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     () => window.matchMedia(REDUCED_MOTION).matches,
@@ -35,13 +49,23 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{ autoRaf: false, anchors: true, lerp: reducedMotion ? 1 : 0.1 }}
-    >
-      <ScrollTriggerSync />
-      {children}
-    </ReactLenis>
+    <InfiniteLoopContext.Provider value={setInfinite}>
+      <ReactLenis
+        root
+        ref={lenisRef}
+        options={{
+          autoRaf: false,
+          anchors: true,
+          lerp: reducedMotion ? 1 : 0.1,
+          // En modo infinito Lenis envuelve el scroll: al llegar al final vuelve al principio
+          // (y al revés). En táctil necesita syncTouch para poder controlar el scroll.
+          infinite,
+          syncTouch: infinite,
+        }}
+      >
+        <ScrollTriggerSync />
+        {children}
+      </ReactLenis>
+    </InfiniteLoopContext.Provider>
   )
 }

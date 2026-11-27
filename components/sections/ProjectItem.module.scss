@@ -2,100 +2,75 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/typography' as *;
 
+// Cada proyecto ocupa una pantalla: ficha (columnas 1–2) + imagen (columnas 3–6) que llena el alto.
 .project {
   @include container;
+  @include grid;
+  grid-template-rows: auto minmax(14rem, 1fr);
+  row-gap: $space-s;
+  align-items: start;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: $section-padding;
+
+  @include mq('md') {
+    grid-template-rows: minmax(0, 1fr);
+    height: 100vh;
+    height: 100svh;
+  }
+}
+
+.info {
+  grid-column: 1 / -1;
   display: grid;
-  gap: $space-m;
-  padding-block: $space-l;
-  border-top: 1px solid $color-line;
-  scroll-margin-top: $header-height;
+  gap: $space-s;
+
+  @include mq('md') {
+    grid-column: 1 / span 2;
+  }
 }
 
-.header {
+// Par de columnas: etiqueta | valor (01 | Título, Client | …, Link | …)
+.row {
   display: grid;
-  gap: $space-xs $gutter;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-
-  @include mq('lg') {
-    @include grid(12);
-    align-items: baseline;
-  }
-}
-
-.index {
-  @include text-small;
-  color: $color-muted;
-
-  @include mq('lg') {
-    grid-column: 1 / span 1;
-  }
-}
-
-.title {
-  @include text-xl;
-
-  @include mq('lg') {
-    grid-column: 2 / span 7;
-  }
-}
-
-.meta,
-.disciplines {
-  @include text-small;
-  grid-column: 2 / -1;
-  color: $color-muted;
-}
-
-.meta {
-  @include mq('lg') {
-    grid-column: 9 / span 2;
-  }
-}
-
-.disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25em 1em;
-
-  @include mq('lg') {
-    grid-column: 11 / span 2;
-    flex-direction: column;
-  }
-}
-
-.cover img,
-.figure img {
-  width: 100%;
-  height: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: $gap;
 }
 
 .description {
-  @include text-l;
-  max-width: 46ch;
   display: grid;
-  gap: 1em;
-
-  @include mq('lg') {
-    margin-left: calc((100% - 11 * #{$gutter}) / 12 + #{$gutter});
-  }
+  gap: $space-s;
 }
 
-.gallery {
-  display: grid;
-  gap: $gutter;
+.credits dd {
+  overflow-wrap: anywhere;
+}
+
+.link {
+  @include link-hover;
+  overflow-wrap: anywhere;
+}
+
+.media {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  position: relative;
+  overflow: hidden;
+  background: $color-placeholder;
+  container-type: size;
 
   @include mq('md') {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 3 / -1;
   }
 }
 
-.figure {
-  display: grid;
-  gap: $space-xs;
-
-  figcaption {
-    @include text-small;
-    color: $color-muted;
-  }
+// Pantallazo centrado, 16:10. En el diseño ocupa 960×600 de 1255×940 (76,5% del ancho,
+// 64% del alto): se usa la medida que antes limite para que nunca se salga del bloque.
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76.5cqw, 102cqh);
+  aspect-ratio: 16 / 10;
+  transform: translate(-50%, -50%);
 }

@@ -1,57 +1,89 @@
 @use '../../styles/variables' as *;
 @use '../../styles/mixins' as *;
-@use '../../styles/typography' as *;
 
+// Home a pantalla completa
 .hero {
-  @include fullscreen;
   @include container;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-block: $header-height $space-m;
-  overflow: hidden;
-
-  &[data-has-media] {
-    color: #fff;
-  }
+  height: 100vh;
+  height: 100svh;
+  min-height: 20rem;
 }
 
-.media {
+// Botón de modo claro/oscuro arriba a la izquierda y "EN / CA" arriba a la derecha
+// (por encima del rastro pixelado)
+.theme,
+.language {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 60%);
-  }
+  top: $margin;
+  z-index: 3;
 }
 
-.content {
-  display: grid;
-  gap: $space-m;
-
-  @include mq('lg') {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-    align-items: end;
-  }
+.theme {
+  left: $margin;
 }
 
-.heading {
-  @include text-display;
+.language {
+  right: $margin;
 }
 
+// Fila centrada verticalmente
 .intro {
-  @include text-body;
-  max-width: 32ch;
+  @include grid;
+  position: absolute;
+  inset-inline: $margin;
+  top: calc(50% - 0.625rem);
+  row-gap: $space-xs;
 }
 
-.scroll {
-  @include text-small;
+.name {
+  grid-column: 1;
+
+  @include mq('md') {
+    grid-column: 1 / span 2;
+  }
+}
+
+.tagline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  @include mq('md') {
+    grid-column: 3 / span 3;
+    grid-row: 1;
+  }
+}
+
+.time {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+
+  @include mq('md') {
+    grid-column: 6;
+  }
+}
+
+.works {
+  @include grid;
   position: absolute;
-  right: $gutter;
-  top: calc($header-height + $space-s);
+  inset-inline: $margin;
+  bottom: $margin;
+}
+
+.worksLabel {
+  grid-column: 1;
+
+  @include mq('md') {
+    grid-column: 3 / span 2;
+  }
+}
+
+.updated {
+  grid-column: 2;
+  text-align: right;
+
+  @include mq('md') {
+    grid-column: 5 / span 2;
+  }
 }

@@ -1,0 +1,53 @@
+.root {
+  position: absolute;
+  inset: 0;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Pantalla completa (controles del vídeo): se ve entero sobre negro, sin recortar
+.root:fullscreen {
+  background: #000;
+
+  .video {
+    object-fit: contain;
+  }
+
+  .canvas {
+    display: none;
+  }
+}
+
+// El lienzo pixelado va encima de la imagen/vídeo real. Su opacidad la controla el JS:
+// opaco mientras está pixelado y se funde a 0 al final del recorrido, dejando ver la real.
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+  image-rendering: pixelated;
+}
+
+.root[data-state='pending'],
+.root[data-state='pixelated'] {
+  .canvas {
+    visibility: visible;
+  }
+}
+
+// Antes del primer dibujo del lienzo, la imagen real no se enseña (se vería sin pixelar).
+// Sin JS o con "reducir movimiento" no hay data-state y se ve el medio normal.
+.root[data-state='pending'] {
+  img,
+  video {
+    visibility: hidden;
+  }
+}
